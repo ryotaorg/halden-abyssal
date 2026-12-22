@@ -1,18 +1,17 @@
 import { html, useEffect, useRef } from '../ui.js';
-import { SPECS } from '../content.js';
+import { SPECS, UI, num } from '../content.js';
 import * as stage from '../stage.js';
 
-const num = v => String(v).replace('.', ',');
 const Figure = ({ value, unit, label }) => html`<div class="figure"><p><b data-count=${value}>${num(value)}</b> ${unit}</p><span>${label}</span></div>`;
 
 // dimension lines in the coordinates of the watch: [from, to, label, helper lines, label offset]
 const LINES = {
   front: [
-    [[-20.5, -42, 0], [20.5, -42, 0], '41 мм', [[[-20.5, 0, 0], [-20.5, -43.5, 0]], [[20.5, 0, 0], [20.5, -43.5, 0]]], [0, 20]],
-    [[-29, -23.9, 0], [-29, 23.9, 0], '48 мм', [[[-13, 23.9, 0], [-30.5, 23.9, 0]], [[-13, -23.9, 0], [-30.5, -23.9, 0]]], [-34, 5]],
-    [[-10.4, 41, 0], [10.4, 41, 0], '21 мм', [[[-10.4, 27, 0], [-10.4, 42.5, 0]], [[10.4, 27, 0], [10.4, 42.5, 0]]], [0, -10]],
+    [[-20.5, -42, 0], [20.5, -42, 0], 41, [[[-20.5, 0, 0], [-20.5, -43.5, 0]], [[20.5, 0, 0], [20.5, -43.5, 0]]], [0, 20]],
+    [[-29, -23.9, 0], [-29, 23.9, 0], 48, [[[-13, 23.9, 0], [-30.5, 23.9, 0]], [[-13, -23.9, 0], [-30.5, -23.9, 0]]], [-34, 5]],
+    [[-10.4, 41, 0], [10.4, 41, 0], 21, [[[-10.4, 27, 0], [-10.4, 42.5, 0]], [[10.4, 27, 0], [10.4, 42.5, 0]]], [0, -10]],
   ],
-  side: [[[0, 41, 6.3], [0, 41, -5.9], '12,2 мм', [[[0, 14, 6.3], [0, 42.5, 6.3]], [[0, 20, -5.9], [0, 42.5, -5.9]]], [0, -10]]],
+  side: [[[0, 41, 6.3], [0, 41, -5.9], 12.2, [[[0, 14, 6.3], [0, 42.5, 6.3]], [[0, 20, -5.9], [0, 42.5, -5.9]]], [0, -10]]],
 };
 
 /** Dimension lines are projected with the camera of the 3D scene, so they always touch the real edges. */
@@ -39,19 +38,19 @@ function Dimensions() {
       };
     });
   }, []);
-  return html`<svg class="dimensions" ref=${svg} aria-hidden="true">${Object.entries(LINES).map(([k, lines]) => html`<g key=${k} data-set=${k} style=${{ opacity: 0 }}>${lines.map(([, , label]) => html`<g key=${label}><path /><text>${label}</text></g>`)}</g>`)}</svg>`;
+  return html`<svg class="dimensions" ref=${svg} aria-hidden="true">${Object.entries(LINES).map(([k, lines]) => html`<g key=${k} data-set=${k} style=${{ opacity: 0 }}>${lines.map(([, , size], i) => html`<g key=${i}><path /><text>${`${num(size)} ${UI.mm}`}</text></g>`)}</g>`)}</svg>`;
 }
 
 export const Specs = () => html`
   <section id="specs" class="specs">
     <${Dimensions} />
     <div class="spec" data-shot="spec-front">
-      <div class="spec__copy layer" data-reveal><h2>${SPECS.title}</h2>${SPECS.front.figures.map(f => html`<${Figure} key=${f.label} ...${f} />`)}</div>
+      <div class="spec__copy layer" data-reveal><h2>${SPECS.title}</h2>${SPECS.front.figures.map((f, i) => html`<${Figure} key=${i} ...${f} />`)}</div>
     </div>
     <div class="spec" data-shot="spec-side">
-      <div class="spec__copy layer" data-reveal>${SPECS.side.figures.map(f => html`<${Figure} key=${f.label} ...${f} />`)}</div>
+      <div class="spec__copy layer" data-reveal>${SPECS.side.figures.map((f, i) => html`<${Figure} key=${i} ...${f} />`)}</div>
     </div>
     <div class="sheet layer" data-shot="spec-list">
-      <dl data-reveal>${SPECS.list.map(([k, v]) => html`<div key=${k}><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
+      <dl data-reveal>${SPECS.list.map(([k, v], i) => html`<div key=${i}><dt>${k}</dt><dd>${v}</dd></div>`)}</dl>
     </div>
   </section>`;

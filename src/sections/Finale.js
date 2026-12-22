@@ -1,5 +1,5 @@
 import { html, Button, Icon, useEffect, useRef, useState } from '../ui.js';
-import { COLLECTION, FINALE, FOOTER } from '../content.js';
+import { COLLECTION, FINALE, FOOTER, UI } from '../content.js';
 import { changeLook, grab, release, shot, user } from '../stage.js';
 import { jumpTo } from '../choreography.js';
 
@@ -35,14 +35,14 @@ export function Finale() {
         <${Button} onClick=${() => show(true)}>${FINALE.cta}<//>
       </div>
       <div class="collection layer" aria-hidden=${!open} inert=${open ? undefined : ''}>
-        <div class="collection__items" role="radiogroup" aria-label="Исполнения Halden Abyssal">
+        <div class="collection__items" role="radiogroup" aria-label=${UI.finishes}>
           ${COLLECTION.map(c => html`
             <button type="button" key=${c.id} role="radio" aria-checked=${current === c.id} onClick=${() => wear(c.id)}>
               <i style=${{ background: `linear-gradient(135deg, ${c.swatch[0]} 50%, ${c.swatch[1]} 50%)` }}></i><b>${c.name}</b><span>${c.text}</span>
             </button>`)}
         </div>
-        <button type="button" class="round" aria-label="Закрыть коллекцию" onClick=${() => show(false)}><${Icon} name="close" /></button>
+        <button type="button" class="round" aria-label=${UI.closeCollection} onClick=${() => show(false)}><${Icon} name="close" /></button>
       </div>
-      <footer class="layer"><p>${FOOTER}</p><button type="button" class="round" aria-label="Наверх" onClick=${() => jumpTo('top')}><${Icon} name="up" /></button></footer>
+      <footer class="layer"><p>${FOOTER}</p><button type="button" class="round" aria-label=${UI.top} onClick=${() => jumpTo('top')}><${Icon} name="up" /></button></footer>
     </section>`;
 }

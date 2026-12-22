@@ -1,5 +1,5 @@
 import { html, Icon, useEffect, useRef, useState } from '../ui.js';
-import { EXPLORE } from '../content.js';
+import { EXPLORE, UI } from '../content.js';
 import { engine, grab, look, moveCloser, release, rotateTo, setOpen, setZoom, turnBezel, view, zoomBy, zoomLevel } from '../stage.js';
 
 const { gsap, ScrollTrigger } = window;
@@ -59,23 +59,23 @@ export function Explore() {
     <section class=${`explore ${locked ? 'explore--full' : ''}`} id="explore" ref=${root} data-shot="explore">
       <div class="grab" ref=${area}></div>
       <div class="explore__head layer" data-reveal><h2>${EXPLORE.title}</h2><p>${EXPLORE.hint}</p></div>
-      <button type="button" class="round explore__full layer" aria-pressed=${locked} aria-label=${locked ? 'Закрыть полный экран' : 'Во весь экран'} onClick=${() => setLocked(!locked)}><${Icon} name=${locked ? 'close' : 'expand'} /></button>
+      <button type="button" class="round explore__full layer" aria-pressed=${locked} aria-label=${locked ? UI.fullOff : UI.fullOn} onClick=${() => setLocked(!locked)}><${Icon} name=${locked ? 'close' : 'expand'} /></button>
       <div class="deck layer">
         <div class="deck__turn">
           <output ref=${value}>336°</output>
-          <div class="scale" ref=${scale} role="slider" tabindex="0" aria-label="Поворот часов" aria-valuemin="0" aria-valuemax="360" aria-valuenow="336" onPointerDown=${drag} onKeyDown=${keys}></div>
+          <div class="scale" ref=${scale} role="slider" tabindex="0" aria-label=${UI.turn} aria-valuemin="0" aria-valuemax="360" aria-valuenow="336" onPointerDown=${drag} onKeyDown=${keys}></div>
         </div>
-        <div class="deck__stops" role="toolbar" aria-label="Ракурсы">
+        <div class="deck__stops" role="toolbar" aria-label=${UI.views}>
           ${EXPLORE.presets.map(p => html`<button type="button" key=${p.id} aria-pressed=${preset === p.id} onClick=${() => choose(p.id)}>${p.label}</button>`)}
         </div>
         <div class="deck__tools">
           <div class="zoom">
-            <button type="button" class="round" aria-label="Отдалить" onClick=${() => zoomBy(1.3)}><${Icon} name="minus" /></button>
-            <input ref=${zoom} type="range" id="zoom" min="0" max="1" step="0.01" defaultValue="0.24" aria-label="Приближение" onInput=${e => setZoom(+e.target.value)} />
-            <button type="button" class="round" aria-label="Приблизить" onClick=${() => zoomBy(0.77)}><${Icon} name="plus" /></button>
+            <button type="button" class="round" aria-label=${UI.zoomOut} onClick=${() => zoomBy(1.3)}><${Icon} name="minus" /></button>
+            <input ref=${zoom} type="range" id="zoom" min="0" max="1" step="0.01" defaultValue="0.24" aria-label=${UI.zoom} onInput=${e => setZoom(+e.target.value)} />
+            <button type="button" class="round" aria-label=${UI.zoomIn} onClick=${() => zoomBy(0.77)}><${Icon} name="plus" /></button>
           </div>
-          <button type="button" class="tool" onClick=${turnBezel}>Повернуть безель</button>
-          <button type="button" class="tool" aria-pressed=${open} onClick=${() => { setStrap(!open); setOpen(!open); }}>${open ? 'Застегнуть браслет' : 'Раскрыть браслет'}</button>
+          <button type="button" class="tool" onClick=${turnBezel}>${UI.bezel}</button>
+          <button type="button" class="tool" aria-pressed=${open} onClick=${() => { setStrap(!open); setOpen(!open); }}>${open ? UI.strapClose : UI.strapOpen}</button>
         </div>
       </div>
     </section>`;
