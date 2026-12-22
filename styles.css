@@ -48,6 +48,14 @@ button { cursor: pointer; }
 .nav nav { display: flex; gap: 4px; }
 .nav nav a { display: grid; place-items: center; min-height: 44px; padding: 0 14px; font-size: 15px; text-decoration: none; opacity: .72; transition: opacity .3s; background: linear-gradient(currentColor, currentColor) 50% calc(100% - 9px) / 0 1px no-repeat; transition: opacity .3s, background-size .5s var(--ease); }
 .nav nav a:hover, .nav nav a[aria-current] { opacity: 1; background-size: calc(100% - 28px) 1px; }
+.nav nav { margin-left: auto; }
+.lang { position: relative; }
+.lang button { display: flex; align-items: center; justify-content: center; gap: 9px; min-width: 62px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 22px; background: none; font-size: 15px; font-weight: 500; transition: background .3s; }
+.lang__toggle::after { content: ""; width: 6px; height: 6px; margin-top: -3px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); transition: transform .4s var(--ease); }
+.lang--open .lang__toggle::after { transform: translateY(3px) rotate(225deg); }
+.lang button:hover { background: #8a8f9630; }
+.lang__list { position: absolute; top: calc(100% + 6px); right: 0; display: grid; padding: 5px; border: 1px solid var(--line); border-radius: 27px; background: #121315; color: var(--white); transform-origin: 50% 0; transform: translateY(-8px) scaleY(.7); opacity: 0; visibility: hidden; transition: transform .4s var(--ease), opacity .2s, visibility 0s .4s; }
+.lang--open .lang__list { transform: none; opacity: 1; visibility: visible; transition: transform .4s var(--ease), opacity .2s, visibility 0s; }
 .nav__menu { display: none; width: 44px; height: 44px; border: 0; background: none; place-items: center; }
 
 /* buttons */
@@ -158,6 +166,9 @@ button { cursor: pointer; }
   .nav nav a { font-size: 32px; letter-spacing: -.02em; padding: 8px 14px; background: none; }
   .menu-open .nav { color: var(--white); }
   .menu-open .nav nav { visibility: visible; opacity: 1; }
+  .nav nav { margin: 0; }
+  .lang { margin-left: auto; }
+  .nav { gap: 6px; }
   .nav__menu { display: grid; margin-right: -10px; }
   .collection { flex-direction: column-reverse; bottom: 84px; }
   .collection__items { width: 100%; justify-content: space-between; border-radius: 22px; }
