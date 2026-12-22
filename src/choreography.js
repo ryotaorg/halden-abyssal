@@ -1,6 +1,7 @@
 // Scroll choreography: one GSAP timeline drives the camera through every [data-shot] on the page.
 import { calm, shot, release } from './stage.js';
 import { shotFor } from './shots.js';
+import { num } from './content.js';
 
 const { gsap, ScrollTrigger, ScrollToPlugin } = window;
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin);
@@ -38,7 +39,7 @@ function reveals() {
   }
   for (const el of document.querySelectorAll('[data-count]')) {
     const end = +el.dataset.count, digits = end % 1 ? 1 : 0, n = { v: 0 };
-    const show = () => { el.textContent = n.v.toFixed(digits).replace('.', ','); };
+    const show = () => { el.textContent = num(n.v, digits); };
     gsap.to(n, { v: end, duration: 1.6, ease: 'power3.out', onUpdate: show, scrollTrigger: { trigger: el, start: 'top 85%', toggleActions: 'play none none reset' } });
   }
 }
@@ -52,6 +53,14 @@ export function setupScroll() {
     t = setTimeout(() => { if (innerWidth === w && Math.abs(innerHeight - h) < 140) return; w = innerWidth; h = innerHeight; buildCamera(); ScrollTrigger.refresh(); }, 180);
   });
   document.fonts?.ready.then(() => { buildCamera(); ScrollTrigger.refresh(); });
+}
+
+/** After a change of language: rebuilds the camera path only if the page became longer or shorter. */
+let length = 0;
+export function relayout() {
+  const now = document.documentElement.scrollHeight;
+  if (now === length) return;
+  length = now; buildCamera(); ScrollTrigger.refresh();
 }
 
 /** Near sections scroll smoothly, distant ones change through black. */
